@@ -34,7 +34,7 @@ body {
     to { opacity: 1; }
 }
 
-/* TELA SENHA */
+/* SENHA */
 #senhaTela {
     position: fixed;
     width: 100%;
@@ -137,7 +137,6 @@ body {
 .frase {
     margin-top: 10px;
 }
-
 </style>
 </head>
 
@@ -145,10 +144,13 @@ body {
 
 <div class="stars" id="stars"></div>
 
+<!-- PLAYER YOUTUBE -->
+<div id="player" style="display:none;"></div>
+
 <!-- SENHA -->
 <div id="senhaTela">
     <h2>Digite nossa data 💖</h2>
-    <input id="senhaInput" placeholder="Ex: 15 ou 19? kkkkk">
+    <input id="senhaInput" placeholder="Ex: 15 ou 19? lkkkkkk">
     <button id="btnSenha">Entrar</button>
 </div>
 
@@ -173,18 +175,38 @@ body {
     <div id="album">
         <h2>Nossos momentos 📸</h2>
         <div id="slideshow">
-            <img id="foto" src="img/foto1.jpg">
+            <img id="foto" src="https://github.com/ymzz1/1month/blob/main/foto1.jpg?raw=true">
             <div class="frase" id="frase"></div>
         </div>
     </div>
 
 </div>
 
-<audio id="musica" loop>
-    <source src="alianca.mp3" type="audio/mpeg">
-</audio>
+<script src="https://www.youtube.com/iframe_api"></script>
 
 <script>
+
+// YOUTUBE CORRIGIDO
+let player;
+let playerReady = false;
+
+function onYouTubeIframeAPIReady() {
+    player = new YT.Player('player', {
+        height: '0',
+        width: '0',
+        videoId: '3JiMr-HgHJ8',
+        playerVars: {
+            autoplay: 0,
+            loop: 1,
+            playlist: '3JiMr-HgHJ8'
+        },
+        events: {
+            'onReady': () => {
+                playerReady = true;
+            }
+        }
+    });
+}
 
 // ESTRELAS
 for(let i=0;i<120;i++){
@@ -249,11 +271,15 @@ function coracoes(){
 
 // SLIDESHOW
 const fotos = [
-    "img/foto1.jpg",
-    "img/foto2.jpg",
-    "img/foto3.jpg",
-    "img/foto4.jpg",
-    "img/foto5.jpg"
+    "https://github.com/ymzz1/1month/blob/main/foto1.jpg?raw=true",
+    "https://github.com/ymzz1/1month/blob/main/foto2.jpg?raw=true",
+    "https://github.com/ymzz1/1month/blob/main/foto3.jpg?raw=true",
+    "https://github.com/ymzz1/1month/blob/main/foto4.jpg?raw=true",
+    "https://github.com/ymzz1/1month/blob/main/foto5.jpg?raw=true",
+    "https://github.com/ymzz1/1month/blob/main/foto6.jpg?raw=true",
+    "https://github.com/ymzz1/1month/blob/main/foto7.jpg?raw=true",
+    "https://github.com/ymzz1/1month/blob/main/foto8.jpg?raw=true",
+    "https://github.com/ymzz1/1month/blob/main/foto9.jpg?raw=true"
 ];
 
 const frases = [
@@ -291,7 +317,18 @@ setInterval(slide, 3000);
 document.getElementById("btnEntrar").onclick = () => {
     document.getElementById("inicio").style.display = "none";
     document.getElementById("conteudo").style.display = "block";
-    document.getElementById("musica").play();
+
+    // TOCAR MÚSICA COM SEGURANÇA
+    if(playerReady){
+        player.playVideo();
+    } else {
+        let tentativas = setInterval(() => {
+            if(playerReady){
+                player.playVideo();
+                clearInterval(tentativas);
+            }
+        }, 500);
+    }
 
     digitar();
     coracoes();
