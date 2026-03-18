@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Wesley ❤️ Samara</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: black;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* ESTRELAS */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: piscar 2s infinite alternate;
+}
+
+@keyframes piscar {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+
+/* TELA SENHA */
+#senhaTela {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#senhaInput {
+    padding: 10px;
+    font-size: 20px;
+    text-align: center;
+    border: none;
+}
+
+#btnSenha {
+    margin-top: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+/* INICIO */
+#inicio {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+
+#btnEntrar {
+    padding: 20px 50px;
+    font-size: 26px;
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    cursor: pointer;
+}
+
+/* CONTEÚDO */
+#conteudo {
+    display: none;
+    text-align: center;
+    padding: 40px;
+}
+
+.texto {
+    max-width: 600px;
+    margin: auto;
+    font-size: 20px;
+}
+
+/* CORAÇÕES */
+.heart {
+    position: fixed;
+    bottom: 0;
+    animation: subir 5s linear infinite;
+}
+
+@keyframes subir {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* BOTÃO RGB */
+#heartBtn {
+    font-size: 70px;
+    margin-top: 30px;
+    cursor: pointer;
+    animation: rgb 3s infinite;
+}
+
+@keyframes rgb {
+    0% { color: red; }
+    25% { color: blue; }
+    50% { color: lime; }
+    75% { color: pink; }
+    100% { color: red; }
+}
+
+/* CONTADOR */
+#contador {
+    margin-top: 20px;
+}
+
+/* ÁLBUM */
+#album {
+    display: none;
+    margin-top: 40px;
+}
+
+#slideshow img {
+    width: 300px;
+    border-radius: 15px;
+    transition: opacity 0.5s;
+}
+
+.frase {
+    margin-top: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- SENHA -->
+<div id="senhaTela">
+    <h2>Digite nossa data 💖</h2>
+    <input id="senhaInput" placeholder="Ex: 15 ou 19? kkkkk">
+    <button id="btnSenha">Entrar</button>
+</div>
+
+<!-- INICIO -->
+<div id="inicio">
+    <button id="btnEntrar">Oi amor, clica aqui</button>
+</div>
+
+<!-- CONTEÚDO -->
+<div id="conteudo">
+
+    <h1>Wesley ❤️ Samara</h1>
+
+    <div id="contador"></div>
+
+    <div class="texto">
+        <p id="texto"></p>
+    </div>
+
+    <div id="heartBtn">❤️</div>
+
+    <div id="album">
+        <h2>Nossos momentos 📸</h2>
+        <div id="slideshow">
+            <img id="foto" src="img/foto1.jpg">
+            <div class="frase" id="frase"></div>
+        </div>
+    </div>
+
+</div>
+
+<audio id="musica" loop>
+    <source src="alianca.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// ESTRELAS
+for(let i=0;i<120;i++){
+    let star = document.createElement("div");
+    star.className = "star";
+    star.style.top = Math.random()*100+"%";
+    star.style.left = Math.random()*100+"%";
+    document.getElementById("stars").appendChild(star);
+}
+
+// SENHA
+document.getElementById("btnSenha").onclick = () => {
+    const valor = document.getElementById("senhaInput").value;
+    if(valor === "15022026"){
+        document.getElementById("senhaTela").style.display = "none";
+        document.getElementById("inicio").style.display = "flex";
+    } else {
+        alert("Errou 😏 tenta de novo");
+    }
+};
+
+// TEXTO
+const mensagem = "Só queria te lembrar o quanto eu te amo, e que independente de todas as dificuldades, passaremos por elas juntos. Você é tudo pra mim ❤️";
+let i = 0;
+
+function digitar(){
+    if(i < mensagem.length){
+        document.getElementById("texto").innerHTML += mensagem.charAt(i);
+        i++;
+        setTimeout(digitar, 35);
+    }
+}
+
+// CONTADOR
+function contador(){
+    const inicio = new Date("2026-02-15T00:00:00");
+    const agora = new Date();
+    const diff = agora - inicio;
+
+    const dias = Math.floor(diff / (1000*60*60*24));
+    const horas = Math.floor((diff / (1000*60*60)) % 24);
+    const minutos = Math.floor((diff / (1000*60)) % 60);
+
+    document.getElementById("contador").innerHTML =
+        `${dias} dias, ${horas}h e ${minutos}min juntos ❤️`;
+}
+
+setInterval(contador, 1000);
+
+// CORAÇÕES
+function coracoes(){
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random()*100+"vw";
+        heart.style.fontSize = (10+Math.random()*20)+"px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),5000);
+    }, 250);
+}
+
+// SLIDESHOW
+const fotos = [
+    "img/foto1.jpg",
+    "img/foto2.jpg",
+    "img/foto3.jpg",
+    "img/foto4.jpg",
+    "img/foto5.jpg"
+];
+
+const frases = [
+    "Nosso sorriso diz tudo ❤️",
+    "Momentos que vou guardar pra sempre 💕",
+    "Você é minha melhor escolha 💖",
+    "Deus foi perfeito colocando você na minha vida",
+    "Eu amo você demais ❤️"
+];
+
+function getFrase(i){
+    return frases[i % frases.length];
+}
+
+let index = 0;
+
+document.getElementById("frase").innerText = getFrase(0);
+
+function slide(){
+    index = (index+1) % fotos.length;
+
+    const img = document.getElementById("foto");
+    img.style.opacity = 0;
+
+    setTimeout(() => {
+        img.src = fotos[index];
+        document.getElementById("frase").innerText = getFrase(index);
+        img.style.opacity = 1;
+    }, 300);
+}
+
+setInterval(slide, 3000);
+
+// ENTRAR
+document.getElementById("btnEntrar").onclick = () => {
+    document.getElementById("inicio").style.display = "none";
+    document.getElementById("conteudo").style.display = "block";
+    document.getElementById("musica").play();
+
+    digitar();
+    coracoes();
+};
+
+// ABRIR ÁLBUM
+document.getElementById("heartBtn").onclick = () => {
+    document.getElementById("album").style.display = "block";
+};
+
+</script>
+
+</body>
+</html>
